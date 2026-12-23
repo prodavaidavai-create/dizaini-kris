@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Страница не найдена — Дизайни с Крис</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'TT Bluescreens'; font-weight: 700; font-display: swap; src: url('/assets/tt-bluescreens-bold.ttf') format('truetype'); }
+  html, body { margin: 0; height: 100%; background: #07020E; }
+  body { -webkit-font-smoothing: antialiased; color: #F3E6FD; font-family: 'Inter', sans-serif;
+         background: #07020E url('/assets/bg-v3.png') center top / cover no-repeat; }
+  .wrap { min-height: 100%; min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column;
+          align-items: center; padding: 16px 24px 48px; text-align: center; }
+  .logo { align-self: flex-start; display: block; }
+  .logo img { display: block; height: 40px; width: auto; }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+  .code { margin: 0; font: 700 clamp(160px, 32vw, 380px)/1 'TT Bluescreens', 'Arial Narrow', sans-serif;
+          letter-spacing: -0.05em; color: transparent;
+          background: linear-gradient(172.7deg, #F0DAF7 37.4%, rgba(131,35,146,0) 106.3%);
+          -webkit-background-clip: text; background-clip: text; }
+  h1 { margin: 0; font: 500 clamp(22px, 3vw, 32px)/1.2 'Inter', sans-serif; color: #fff; }
+  p { margin: 0; max-width: 460px; font: 400 17px/1.45 'Inter', sans-serif; color: rgba(243,230,253,.75); }
+  .btn { display: flex; margin-top: 12px; text-decoration: none; }
+  .btn__pill, .btn__arrow { background: #A100FF; color: #fff; border-radius: 999px; height: 52px;
+          display: flex; align-items: center; justify-content: center; font: 500 17px/1.4 'Inter', sans-serif;
+          transition: background .3s cubic-bezier(.2,.8,.2,1); }
+  .btn__pill { padding: 0 30px; white-space: nowrap; }
+  .btn__arrow { width: 52px; }
+  .btn__arrow svg { width: 16px; height: 16px; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .btn:hover .btn__pill, .btn:hover .btn__arrow { background: #B53DFF; }
+  .btn:hover .btn__arrow svg { transform: rotate(45deg); }
+  @media (max-width: 599px) {
+    .logo img { height: 32px; }
+    p { font-size: 15px; }
+    .btn__pill, .btn__arrow { height: 54px; font-size: 14px; }
+    .btn__arrow { width: 54px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="logo" href="/" aria-label="На главную"><img src="/assets/logo-vector.svg" alt="Дизайни с Кристиной"></a>
+  <main>
+    <div class="code" aria-hidden="true">404</div>
+    <h1>Такой страницы нет</h1>
+    <p>Похоже, ссылка устарела или в&nbsp;адресе опечатка. Зато на&nbsp;главной всё на&nbsp;месте&nbsp;— программа, тарифы и&nbsp;старт 30&nbsp;декабря.</p>
+    <a class="btn" href="/"><span class="btn__pill">На&nbsp;главную</span><span class="btn__arrow"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.75 4.5H11.5V10.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </main>
+</div>
+</body>
+</html>
