@@ -62,6 +62,7 @@
     const i = all.findIndex(l => l.id === id);
     if (i < 0 || !isOpen(i)) return go(firstTodo());
     current = id;
+    if (player && player.destroy) { try { player.destroy(); } catch (e) {} player = null; }
     const l = all[i], m = modOf(id), next = all[i + 1];
     renderTrack(id);
     renderProgress();
@@ -173,6 +174,7 @@
     if (/\.(mp4|mov|webm)(\?|$)/i.test(video)) {
       box.innerHTML = '<video class="video__file" controls playsinline preload="metadata"></video>';
       const v = box.firstChild; v.src = video;
+      v.addEventListener('loadeddata', () => box.classList.add('is-ready'));
       v.addEventListener('ended', onEnd);
       v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime / v.duration > 0.97) onEnd(); });
       return;
@@ -184,6 +186,7 @@
       .then(p => {
         if (gen !== mountVideo.gen) return p.destroy && p.destroy();
         player = p;
+        box.classList.add('is-ready');   // плеер загружен — скелетон больше не нужен
         p.once(p.Events.Ended, onEnd);
         p.on(p.Events.TimeUpdate, e => { const d = e.data; if (d && d.duration && d.currentTime / d.duration > 0.97) onEnd(); });
       });

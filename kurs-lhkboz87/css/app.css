@@ -316,3 +316,12 @@ a.mat:hover .mat__dl{color:var(--acc);transform:translateY(2px)}
   .toc__list{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
   .under__btns{margin-left:0;width:100%;justify-content:space-between}
 }
+
+/* ===== Скелетон видео: перелив, пока плеер не загрузился ===== */
+.video:not(.is-soon):not(.is-ready)::before{content:"";position:absolute;inset:0;z-index:0;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 80%) #E6E6E6;
+  background-size:200% 100%;background-repeat:no-repeat;animation:skel 1.4s ease-in-out infinite}
+@keyframes skel{from{background-position:150% 0}to{background-position:-50% 0}}
+.video > *{z-index:1}
+.video:not(.is-soon):not(.is-ready) .video__play{opacity:.5}
+@media (prefers-reduced-motion:reduce){.video::before{animation:none!important}}
