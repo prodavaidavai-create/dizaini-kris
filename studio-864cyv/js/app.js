@@ -58,6 +58,18 @@
     const on = $('#track .is-on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
 
+  // Промпты для фото по сайту (js/prompts.js): раскрывающиеся разделы под видео, у каждого промпта — фото-пример и «Скопировать»
+  function promptsHtml(id) {
+    const p = (window.COURSE_PROMPTS || {})[id];
+    if (!p) return '';
+    const item = ([name, img, text]) => `<div class="prm__item">${img ? `<img class="prm__img" src="assets/prompts/${img}" alt="" loading="lazy">` : ''}<div class="prm__body"><div class="prm__head"><b>${esc(name)}</b><button type="button" class="prm__copy">Скопировать</button></div><p class="prm__text">${esc(text)}</p></div></div>`;
+    return `<details class="toc prm"><summary>${esc(p.title)}<i aria-hidden="true"></i></summary>
+      <p class="prm__intro">${esc(p.intro)}</p>
+      ${p.groups.map((g, k) => `<details class="prm__group"${k === 0 ? ' open' : ''}><summary>${esc(g.group)}<span>${g.items.length}</span><i aria-hidden="true"></i></summary>${g.items.map(item).join('')}</details>`).join('')}
+      ${p.fixes ? `<div class="prm__fixes"><b>Если ChatGPT выдал не то</b><ul>${p.fixes.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
+    </details>`;
+  }
+
   async function renderLesson(id) {
     const i = all.findIndex(l => l.id === id);
     if (i < 0 || !isOpen(i)) return go(firstTodo());
@@ -89,6 +101,7 @@
           </div>
         </div>
         ${l.toc && l.toc.length ? `<details class="toc" open><summary>Содержание урока<i aria-hidden="true"></i></summary><ol class="toc__list" style="--rows:${Math.ceil(l.toc.length / 2)}">${l.toc.map(([t, name]) => `<li><button type="button" data-t="${secs(t)}"><span class="toc__t">${esc(t)}</span><span>${esc(name)}</span></button></li>`).join('')}</ol></details>` : ''}
+        ${promptsHtml(l.id)}
       </section>
       <aside class="side">
         <div class="card">
@@ -122,6 +135,13 @@
     const fake = $('#fake'); if (fake) fake.onclick = () => complete(id);
     const skip = $('#skip'); if (skip) skip.onclick = async () => { await complete(id); if (next && !finished()) go(next.id); };
     $('#lesson').querySelectorAll('.toc button').forEach(b => b.onclick = () => seek(+b.dataset.t));
+    $('#lesson').querySelectorAll('.prm__copy').forEach(b => b.onclick = async () => {
+      const text = b.closest('.prm__item').querySelector('.prm__text').textContent;
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+      b.textContent = 'Скопировано'; b.classList.add('is-ok');
+      setTimeout(() => { b.textContent = 'Скопировать'; b.classList.remove('is-ok'); }, 1600);
+    });
     window.scrollTo({ top: 0 });
   }
 
