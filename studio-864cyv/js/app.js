@@ -38,7 +38,7 @@
   let current = null;
   // Урок открыт, если досмотрен предыдущий. Урок 0 по желанию, поэтому уроки 0 и 1 открыты сразу.
   const isOpen = i => i === 0 || all[i - 1].optional || done.has(all[i - 1].id);
-  const req = all.filter(l => !l.optional);                    // обязательные уроки 1–10
+  const req = all.filter(l => !l.optional);                    // обязательные уроки 1–11
   const finished = () => req.every(l => done.has(l.id));
   const skip = (l, k) => l.optional && all.slice(k + 1).some(x => done.has(x.id));   // урок 0 не напоминаем, если ученик пошёл дальше
   const firstTodo = () => { const i = all.findIndex((l, k) => isOpen(k) && !done.has(l.id) && !skip(l, k)); return all[i < 0 ? all.length - 1 : i].id; };
